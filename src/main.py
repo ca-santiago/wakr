@@ -387,6 +387,9 @@ def main():
     if args.stt_engine in ["vosk", "all"]:
         rec = load_vosk_model(args.vosk_model_path)
 
+    # Make sure sessions directory exists
+    os.makedirs("sessions", exist_ok=True)
+
     # State
     is_recording = False
     recording_buffer = []
